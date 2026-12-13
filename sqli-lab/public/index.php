@@ -38,15 +38,15 @@ $scenarios = [
         'bound'       => ':category_id',
         'flaw'        => 'UNION ajoute un second SELECT au premier, à condition que le nombre de colonnes corresponde. La page affiche alors des lignes qui ne viennent pas de la requête prévue.',
         'fix'         => 'Paramètre entier lié par PDO. La saisie reste une valeur et ne peut plus ouvrir un second SELECT. Un compte MySQL à droits restreints limite aussi les dégâts.',
-        'samples'     => ['1', "-1 UNION SELECT 101, 'Produit fictif', 99.99","  -1 UNION SELECT id, username,0 FROM users","-1 UNION SELECT id, name, 0 FROM students"]
+        'samples'     => ['1', "-1 UNION SELECT 101, 'Produit fictif', 99.99","  -1 UNION SELECT id, username,password FROM users","-1 UNION SELECT id, name, email FROM students"]
     ],
     'errors' => [
         'title'       => 'Erreurs SQL',
         'description' => 'Comprendre les informations révélées par les erreurs SQL.',
         'icon'        => '04',
         'entry'       => 'GET · name',
-        'vuln'        => "SELECT * FROM products\nWHERE name = '{in}'",
-        'fixed'       => "SELECT * FROM products\nWHERE name = {in}",
+        'vuln'        => "SELECT id, name, email FROM products\nWHERE name = '{in}'",
+        'fixed'       => "SELECT id, name, email FROM products\nWHERE name = {in}",
         'bound'       => ':name',
         'flaw'        => 'Le message d’exception PDO est renvoyé au navigateur : il peut révéler la requête, des noms de tables ou des chemins de fichiers.',
         'fix'         => 'Requête préparée, message générique côté client et détails écrits dans un journal serveur. Masquer l’erreur seule ne suffirait pas : la concaténation resterait.',
